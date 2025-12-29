@@ -1,174 +1,198 @@
 import Link from "next/link";
-import { Linkedin, Twitter, Mail, ArrowRight } from "lucide-react";
-import { footerLinks, contact } from "@/data/navigation";
+import { Linkedin, Twitter, Youtube, Facebook } from "lucide-react";
+
+const footerLinks = {
+  solutions: {
+    title: "SOLUTIONS",
+    links: [
+      { label: "Gouvernance & GRC", href: "/services/grc" },
+      { label: "Identité Numérique", href: "/services/identite" },
+      { label: "Signature Électronique", href: "/services/signature" },
+      { label: "Cloud Souverain", href: "/services/cloud" },
+      { label: "Conformité RGPD", href: "/services/rgpd" },
+    ],
+  },
+  services: {
+    title: "SERVICES",
+    links: [
+      { label: "Audit de maturité", href: "/services/audit" },
+      { label: "Accompagnement GRC", href: "/services/accompagnement" },
+      { label: "Formation", href: "/services/formation" },
+      { label: "Consulting", href: "/services/consulting" },
+    ],
+  },
+  partners: {
+    title: "PARTENAIRES",
+    links: [
+      { label: "Devenir partenaire", href: "/partenaires/devenir" },
+      { label: "Programme partenaires", href: "/partenaires/programme" },
+      { label: "Trouver un partenaire", href: "/partenaires/trouver" },
+    ],
+  },
+  resources: {
+    title: "RESSOURCES",
+    links: [
+      { label: "Blog", href: "/blog" },
+      { label: "Études de cas", href: "/ressources/etudes-cas" },
+      { label: "Livres blancs", href: "/ressources/livres-blancs" },
+      { label: "Webinaires", href: "/ressources/webinaires" },
+      { label: "Baromètres", href: "/ressources/barometres" },
+    ],
+  },
+  company: {
+    title: "ENTREPRISE",
+    links: [
+      { label: "À propos", href: "/a-propos" },
+      { label: "Leadership", href: "/a-propos/leadership" },
+      { label: "Carrières", href: "/carrieres" },
+      { label: "Presse", href: "/presse" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  support: {
+    title: "SUPPORT",
+    links: [
+      { label: "Espace client", href: "/espace-client" },
+      { label: "Documentation", href: "/documentation" },
+      { label: "FAQ", href: "/faq" },
+      { label: "Status", href: "/status" },
+    ],
+  },
+};
 
 export function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="bg-theme-secondary border-t border-theme-subtle">
-      {/* CTA Section */}
-      <div className="border-b border-theme-subtle">
-        <div className="container py-16">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-8">
-            <div className="text-center lg:text-left">
-              <h2 className="text-3xl font-semibold text-theme-primary mb-3">
-                Ready to get started?
-              </h2>
-              <p className="text-theme-secondary text-lg">
-                Nos experts vous accompagnent dans votre transformation
-                numérique.
-              </p>
-            </div>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/contact" className="btn-primary">
-                Demander un diagnostic
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link href="/contact?call=true" className="btn-secondary">
-                Planifier un appel
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
+    <footer className="bg-[#0a1628]">
       {/* Main Footer */}
-      <div className="container py-16">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-12">
-          {/* Brand */}
-          <div className="col-span-2">
-            <Link href="/" className="inline-flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold">NS</span>
+      <div className="border-t border-white/10 py-12 lg:py-16">
+        <div className="container">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+            {Object.values(footerLinks).map((section) => (
+              <div key={section.title}>
+                <h4 className="text-white text-xs font-semibold tracking-wider mb-4">
+                  {section.title}
+                </h4>
+                <ul className="space-y-2">
+                  {section.links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="text-gray-400 text-sm hover:text-white transition-colors"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <span className="text-theme-primary font-semibold text-xl">
-                Nyquist-Shannon
-              </span>
-            </Link>
-            <p className="text-theme-muted text-sm mb-8 max-w-xs leading-relaxed">
-              Cabinet de conseil indépendant spécialisé en GRC et confiance
-              numérique.
-            </p>
-            <div className="space-y-4">
-              {contact.phones.map((loc) => (
-                <div
-                  key={loc.country}
-                  className="flex items-start gap-3 text-sm"
-                >
-                  <span className="text-xl">{loc.flag}</span>
-                  <div>
-                    <p className="text-theme-primary font-medium">{loc.city}</p>
-                    <a
-                      href={`tel:${loc.phone.replace(/\s/g, "")}`}
-                      className="text-theme-muted hover:text-theme-primary transition-colors"
-                    >
-                      {loc.phone}
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Links */}
-          <div>
-            <h4 className="text-theme-primary font-medium mb-5">Services</h4>
-            <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-theme-muted text-sm hover:text-theme-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-theme-primary font-medium mb-5">Entreprise</h4>
-            <ul className="space-y-3">
-              {footerLinks.entreprise.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-theme-muted text-sm hover:text-theme-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-theme-primary font-medium mb-5">Ressources</h4>
-            <ul className="space-y-3">
-              {footerLinks.ressources.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-theme-muted text-sm hover:text-theme-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-theme-primary font-medium mb-5">Légal</h4>
-            <ul className="space-y-3">
-              {footerLinks.legal.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-theme-muted text-sm hover:text-theme-primary transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-theme-subtle">
-        <div className="container py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-theme-muted text-sm">
-              © {year} Nyquist-Shannon. Tous droits réservés.
-            </p>
+      {/* Bottom Footer */}
+      <div className="border-t border-white/10 py-6">
+        <div className="container">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
+            {/* Logo */}
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8">
+                <svg viewBox="0 0 40 40" fill="none" className="w-full h-full">
+                  <path
+                    d="M20 5 L35 15 L35 30 L20 35 L5 30 L5 15 Z"
+                    fill="#f97316"
+                  />
+                  <text
+                    x="20"
+                    y="24"
+                    textAnchor="middle"
+                    fill="white"
+                    fontSize="10"
+                    fontWeight="bold"
+                  >
+                    NS
+                  </text>
+                </svg>
+              </div>
+            </div>
+
+            {/* Legal Links */}
+            <div className="flex flex-wrap items-center justify-center gap-4 lg:gap-6 text-sm">
+              <Link
+                href="/mentions-legales"
+                className="text-gray-400 hover:text-white transition-colors"
+              >
+                Mentions légales
+              </Link>
+              <Link
+                href="/confidentialite"
+                className="text-gray-400 hover:text-white transition-colors"
+              >
+                Politique de confidentialité
+              </Link>
+              <Link
+                href="/cookies"
+                className="text-gray-400 hover:text-white transition-colors"
+              >
+                Cookies
+              </Link>
+              <Link
+                href="/cgu"
+                className="text-gray-400 hover:text-white transition-colors"
+              >
+                CGU
+              </Link>
+              <Link
+                href="/accessibilite"
+                className="text-gray-400 hover:text-white transition-colors"
+              >
+                Accessibilité
+              </Link>
+            </div>
+
+            {/* Social */}
             <div className="flex items-center gap-3">
               <a
-                href={contact.social.linkedin}
+                href="https://linkedin.com/company/nyquist-shannon"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center rounded-lg bg-theme-tertiary text-theme-muted hover:text-theme-primary hover:bg-accent transition-colors"
+                className="w-8 h-8 rounded bg-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/20 transition-colors"
               >
-                <Linkedin className="w-5 h-5" />
+                <Linkedin className="w-4 h-4" />
               </a>
               <a
-                href={contact.social.twitter}
+                href="https://twitter.com/nyquistshannon"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center rounded-lg bg-theme-tertiary text-theme-muted hover:text-theme-primary hover:bg-accent transition-colors"
+                className="w-8 h-8 rounded bg-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/20 transition-colors"
               >
-                <Twitter className="w-5 h-5" />
+                <Twitter className="w-4 h-4" />
               </a>
               <a
-                href={`mailto:${contact.email}`}
-                className="w-10 h-10 flex items-center justify-center rounded-lg bg-theme-tertiary text-theme-muted hover:text-theme-primary hover:bg-accent transition-colors"
+                href="https://youtube.com/@nyquist-shannon"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded bg-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/20 transition-colors"
               >
-                <Mail className="w-5 h-5" />
+                <Youtube className="w-4 h-4" />
+              </a>
+              <a
+                href="https://facebook.com/nyquistshannon"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-8 h-8 rounded bg-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/20 transition-colors"
+              >
+                <Facebook className="w-4 h-4" />
               </a>
             </div>
+          </div>
+
+          {/* Copyright */}
+          <div className="text-center mt-6 pt-6 border-t border-white/5">
+            <p className="text-gray-500 text-xs">
+              © {new Date().getFullYear()} Nyquist-Shannon. Tous droits
+              réservés. Siège social : Cotonou, Bénin.
+            </p>
           </div>
         </div>
       </div>
