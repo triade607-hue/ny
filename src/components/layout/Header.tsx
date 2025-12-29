@@ -52,148 +52,159 @@ export function Header() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // Calcul de la hauteur pour le spacer
-  const getHeaderHeight = () => {
-    if (isScrolled) return 80; // Seulement nav
-    let height = 80; // Nav
-    if (showAnnouncement) height += 40; // Announcement
-    height += 40; // TopHeader
-    return height;
+  // Calcul position du TopHeader
+  const topHeaderPosition = showAnnouncement ? "top-10" : "top-0";
+
+  // Calcul position du Nav
+  const getNavPosition = () => {
+    if (isScrolled) return "top-0";
+    if (showAnnouncement) return "top-20"; // 40px announcement + 40px topheader
+    return "top-10"; // 40px topheader
   };
 
   return (
     <>
-      {/* Header fixé en haut */}
-      <header
-        className="fixed top-0 left-0 right-0 z-50 bg-black"
-        style={{ backgroundColor: "#000000" }}
-      >
-        {/* Announcement Bar */}
-        <AnimatePresence>
-          {showAnnouncement && !isScrolled && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 40 }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className="overflow-hidden border-b border-white/10"
-            >
-              <Container>
-                <div className="relative flex h-10 items-center justify-center">
-                  <div className="flex items-center gap-3 text-sm">
-                    <span className="text-white/90">{announcement.text}</span>
-                    <Link
-                      href={announcement.cta.href}
-                      className="inline-flex items-center gap-1 font-medium text-white hover:underline"
-                    >
-                      {announcement.cta.text}
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
+      {/* 1. Announcement Bar - Fond noir, fixé tout en haut */}
+      <AnimatePresence>
+        {showAnnouncement && !isScrolled && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 40 }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed top-0 left-0 right-0 z-[60] bg-black border-b border-white/10"
+          >
+            <Container>
+              <div className="relative flex h-10 items-center justify-center">
+                <div className="flex items-center gap-3 text-sm">
+                  <span className="text-white/90">{announcement.text}</span>
+                  <Link
+                    href={announcement.cta.href}
+                    className="inline-flex items-center gap-1 font-medium text-white hover:underline"
+                  >
+                    {announcement.cta.text}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+                <button
+                  onClick={() => setShowAnnouncement(false)}
+                  className="absolute right-0 p-1 text-white/50 hover:text-white"
+                  aria-label="Fermer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </Container>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* 2. Top Header - Séparé, z-index propre pour le dropdown */}
+      <AnimatePresence>
+        {!isScrolled && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className={cn("fixed left-0 right-0 z-[55]", topHeaderPosition)}
+          >
+            <Container>
+              <div className="flex h-10 items-center justify-end gap-1">
+                <Link
+                  href={topHeaderLinks.contact.href}
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-white/70 hover:text-white transition-colors"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">
+                    {topHeaderLinks.contact.label}
+                  </span>
+                </Link>
+
+                <div className="h-4 w-px bg-white/20" />
+
+                <Link
+                  href={topHeaderLinks.blog.href}
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-white/70 hover:text-white transition-colors"
+                >
+                  <FileText className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">
+                    {topHeaderLinks.blog.label}
+                  </span>
+                </Link>
+
+                <div className="h-4 w-px bg-white/20" />
+
+                <div className="relative">
                   <button
-                    onClick={() => setShowAnnouncement(false)}
-                    className="absolute right-0 p-1 text-white/50 hover:text-white"
-                    aria-label="Fermer"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
-              </Container>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Top Header */}
-        <AnimatePresence>
-          {!isScrolled && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 40 }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2 }}
-              className="overflow-hidden border-b border-white/10"
-            >
-              <Container>
-                <div className="flex h-10 items-center justify-end gap-1">
-                  <Link
-                    href={topHeaderLinks.contact.href}
+                    onClick={() => setShowLangDropdown(!showLangDropdown)}
                     className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-white/70 hover:text-white transition-colors"
                   >
-                    <Phone className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">
-                      {topHeaderLinks.contact.label}
-                    </span>
-                  </Link>
-
-                  <div className="h-4 w-px bg-white/20" />
-
-                  <Link
-                    href={topHeaderLinks.blog.href}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-white/70 hover:text-white transition-colors"
-                  >
-                    <FileText className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">
-                      {topHeaderLinks.blog.label}
-                    </span>
-                  </Link>
-
-                  <div className="h-4 w-px bg-white/20" />
-
-                  <div className="relative">
-                    <button
-                      onClick={() => setShowLangDropdown(!showLangDropdown)}
-                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs text-white/70 hover:text-white transition-colors"
-                    >
-                      <Globe className="h-3.5 w-3.5" />
-                      <span>{currentLang.label}</span>
-                      <ChevronDown
-                        className={cn(
-                          "h-3 w-3 transition-transform",
-                          showLangDropdown && "rotate-180"
-                        )}
-                      />
-                    </button>
-
-                    <AnimatePresence>
-                      {showLangDropdown && (
-                        <motion.div
-                          initial={{ opacity: 0, y: -4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -4 }}
-                          className="absolute right-0 top-full mt-1 min-w-28 overflow-hidden rounded-md border border-white/10 bg-black shadow-xl"
-                        >
-                          {languages.map((lang) => (
-                            <button
-                              key={lang.code}
-                              onClick={() => {
-                                setCurrentLang(lang);
-                                setShowLangDropdown(false);
-                              }}
-                              className={cn(
-                                "block w-full px-3 py-2 text-left text-xs transition-colors",
-                                currentLang.code === lang.code
-                                  ? "bg-ns-blue/20 text-white"
-                                  : "text-white/70 hover:bg-white/5 hover:text-white"
-                              )}
-                            >
-                              <span className="font-medium">{lang.label}</span>
-                              <span className="ml-2 text-white/50">
-                                {lang.name}
-                              </span>
-                            </button>
-                          ))}
-                        </motion.div>
+                    <Globe className="h-3.5 w-3.5" />
+                    <span>{currentLang.label}</span>
+                    <ChevronDown
+                      className={cn(
+                        "h-3 w-3 transition-transform",
+                        showLangDropdown && "rotate-180"
                       )}
-                    </AnimatePresence>
-                  </div>
-                </div>
-              </Container>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                    />
+                  </button>
 
-        {/* Main Navigation */}
-        <div className="border-b border-white/10">
+                  <AnimatePresence>
+                    {showLangDropdown && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        className="absolute right-0 top-full mt-1 min-w-28 overflow-hidden rounded-md border border-white/10 bg-black shadow-xl"
+                      >
+                        {languages.map((lang) => (
+                          <button
+                            key={lang.code}
+                            onClick={() => {
+                              setCurrentLang(lang);
+                              setShowLangDropdown(false);
+                            }}
+                            className={cn(
+                              "block w-full px-3 py-2 text-left text-xs transition-colors",
+                              currentLang.code === lang.code
+                                ? "bg-ns-blue/20 text-white"
+                                : "text-white/70 hover:bg-white/5 hover:text-white"
+                            )}
+                          >
+                            <span className="font-medium">{lang.label}</span>
+                            <span className="ml-2 text-white/50">
+                              {lang.name}
+                            </span>
+                          </button>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
+            </Container>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* 3. Navigation principale */}
+      <header
+        className={cn(
+          "fixed left-0 right-0 z-50 transition-all duration-300",
+          getNavPosition(),
+          isScrolled ? "bg-black" : "bg-transparent"
+        )}
+        style={isScrolled ? { backgroundColor: "#000000" } : undefined}
+      >
+        <div
+          className={cn(
+            "transition-colors duration-300",
+            isScrolled
+              ? "border-b border-white/10"
+              : "border-b border-transparent"
+          )}
+        >
           <Container>
             <nav className="flex h-20 items-center justify-between">
               <Logo />
@@ -382,12 +393,6 @@ export function Header() {
           </AnimatePresence>
         </div>
       </header>
-
-      {/* Spacer pour compenser le header fixed */}
-      <div
-        className="bg-black transition-all duration-200"
-        style={{ height: getHeaderHeight() }}
-      />
     </>
   );
 }
