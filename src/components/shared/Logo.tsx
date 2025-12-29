@@ -12,7 +12,7 @@ export function Logo() {
         width={200}
         height={50}
         priority
-        style={{ height: "70px", width: "auto" }}
+        style={{ height: "60px", width: "auto" }}
       />
     </Link>
   );

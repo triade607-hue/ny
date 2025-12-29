@@ -32,14 +32,14 @@ export default function HomePage() {
               className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
             >
               <span className="text-white">Construire la </span>
-              <span className="text-gradient-ns">confiance numérique</span>
-              <br />
-              <span className="text-white">en Afrique</span>
+              <span className="text-gradient-ns">
+                confiance numérique en Afrique
+              </span>
             </motion.h1>
 
             <motion.p
               variants={staggerItem}
-              className="max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl"
+              className="max-w-lg text-md leading-relaxed text-white/70 sm:text-lg"
             >
               Gouvernance, Risques et Conformité (GRC), cybersécurité,
               <br className="hidden sm:block" />
