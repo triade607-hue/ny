@@ -1,0 +1,10 @@
+export { Hero } from "./Hero";
+export { ProblemStats } from "./ProblemStats";
+export { ValueProposition } from "./ValueProposition";
+export { StrategicPillars } from "./StrategicPillars";
+export { ProjectStats } from "./ProjectStats";
+export { OurDifference } from "./OurDifference";
+export { Testimonials } from "./Testimonials";
+export { Partners } from "./Partners";
+export { ContactCTA } from "./ContactCTA";
+export { Footer } from "./Footer";

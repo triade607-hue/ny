@@ -12,6 +12,7 @@ interface ButtonProps {
   fullWidth?: boolean;
   className?: string;
   onClick?: () => void;
+  type?: "button" | "submit" | "reset";
 }
 
 const sizeClasses = {
@@ -35,6 +36,7 @@ export function Button({
   fullWidth,
   className,
   onClick,
+  type
 }: ButtonProps) {
   const classes = cn(
     "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all duration-200",
@@ -64,7 +66,7 @@ export function Button({
   }
 
   return (
-    <button onClick={onClick} className={cn(classes, "group")}>
+    <button type={type} onClick={onClick} className={cn(classes, "group")}>
       {content}
     </button>
   );
